@@ -31,6 +31,12 @@ test('Toutes les références locales du graphe sont résolues', () => {
   visit(graph);
   assert.equal(graph.find(entity => entity['@type'] === 'Service').provider['@id'], personId);
   assert.equal(graph.find(entity => entity['@type'] === 'WebPage').mainEntity['@id'], personId);
+  const website = graph.find(entity => entity['@type'] === 'WebSite');
+  const person = graph.find(entity => entity['@id'] === personId);
+  assert.equal(website.mainEntity['@id'], personId);
+  assert.equal(website.url, 'https://guillaumesax.fr/');
+  assert.equal(person.url, website.url);
+  assert.equal(person.mainEntityOfPage['@id'], 'https://guillaumesax.fr/#webpage');
 });
 
 test('Les images structurées représentent la personne et existent dans le build', () => {
@@ -54,6 +60,15 @@ test('Métadonnées uniques et canonique cohérente', () => {
   assert.equal([...home.matchAll(/<link rel="canonical"/g)].length, 1);
   assert.match(home, /rel="canonical" href="https:\/\/guillaumesax.fr\/"/);
   assert.equal([...home.matchAll(/<h1\b/g)].length, 1);
+  const portraitUrl = 'https://guillaumesax.fr/images/guillaume-sax-portrait.jpg';
+  assert.ok(meta('og:image')[0].includes(portraitUrl));
+  assert.ok(meta('twitter:image')[0].includes(portraitUrl));
+  assert.ok(meta('og:image:width')[0].includes('content="853"'));
+  assert.ok(meta('og:image:height')[0].includes('content="1280"'));
+  assert.ok(meta('og:title')[0].includes('Site officiel'));
+  const person = graph.find(entity => entity['@id'] === personId);
+  const page = graph.find(entity => entity['@type'] === 'WebPage');
+  assert.equal(page.primaryImageOfPage['@id'], person.image['@id']);
 });
 
 test('Identité, contact et présentation d’origine dans le HTML initial', () => {
