@@ -16,7 +16,7 @@ const Welcome: React.FC = () => {
           
           <div className="max-w-3xl mx-auto">
             <p className="text-[#333333] font-light text-lg md:text-xl leading-relaxed mb-6 text-justify md:text-center italic">
-              "Saxophoniste professionnel et enseignant passionné. Du jazz à l’électro, de la scène au studio, du concert intimiste au festival en passant par les événements privés, Guillaume propose une expérience musicale unique, vivante et adaptée à chaque contexte."
+              "Guillaume Sax, saxophoniste professionnel et professeur de saxophone à Montélimar, dans la Drôme. Du jazz à l’électro, de la scène au studio, du concert intimiste au festival en passant par les événements privés, Guillaume propose une expérience musicale unique, vivante et adaptée à chaque contexte."
             </p>
             
             <p className="text-[#1A1A1A] font-medium tracking-[0.3em] uppercase text-[10px] md:text-xs border-t border-[#C5A059]/20 pt-6 inline-block">

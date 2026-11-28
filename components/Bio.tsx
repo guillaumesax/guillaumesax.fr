@@ -9,23 +9,23 @@ const Bio: React.FC = () => {
           
           {/* Photo Side */}
           <div className="lg:col-span-5 fade-in-on-scroll">
-            <div className="relative aspect-[3/4] overflow-hidden shadow-2xl group">
+            <figure className="relative m-0 aspect-[3/4] overflow-hidden shadow-2xl group">
               <img
-                src="https://filedn.eu/lCrcyhrkkvYjfBEUTex82pz/assets/img/IMG_7950.jpeg"
-                alt="Guillaume Sax - Performance Live"
-                width="3648"
-                height="5472"
+                src="/images/guillaume-sax-portrait.jpg"
+                alt="Portrait de Guillaume Sax tenant son saxophone"
+                width="853"
+                height="1280"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000"
               />
               <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
               <div className="absolute inset-4 border border-white/20 pointer-events-none"></div>
-              <div className="absolute bottom-6 left-6 text-white z-10">
+              <figcaption className="absolute bottom-6 left-6 text-white z-10">
                 <p className="font-serif italic text-xl">Une ambiance magique pour votre cocktail</p>
                 <p className="text-[10px] tracking-[0.4em] uppercase font-light">Guillaume Sax</p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Text Content Side */}
