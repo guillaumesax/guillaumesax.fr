@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 const scripts = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -34,12 +35,18 @@ test('Toutes les références locales du graphe sont résolues', () => {
 
 test('Les images structurées représentent la personne et existent dans le build', () => {
   const images = graph.filter(entity => entity['@type'] === 'ImageObject');
-  assert.equal(images.length, 3);
+  assert.equal(images.length, 4);
   for (const image of images) {
     assert.equal(image.about['@id'], personId);
     assert.ok(existsSync(new URL(`../dist${new URL(image.contentUrl).pathname}`, import.meta.url)));
     assert.ok(image.width * image.height > 50000);
   }
+  const biographyImage = readFileSync(new URL('../dist/images/guillaume-sax-cocktail.jpg', import.meta.url));
+  assert.equal(
+    createHash('sha256').update(biographyImage).digest('hex'),
+    '62053ba400e9a2770a4bda04363618099926f65ba7f5ff58f546364cffb584c2',
+    'La photo biographique doit rester identique à la photographie d’origine',
+  );
 });
 
 test('Métadonnées uniques et canonique cohérente', () => {
@@ -49,21 +56,37 @@ test('Métadonnées uniques et canonique cohérente', () => {
   assert.equal([...home.matchAll(/<h1\b/g)].length, 1);
 });
 
-test('Identité et contact accessibles dans le HTML initial', () => {
+test('Identité, contact et présentation d’origine dans le HTML initial', () => {
   const body = home.split('<body>')[1];
   assert.ok(body.includes('Saxophoniste professionnel et enseignant passionné'));
   assert.ok(body.includes('Guillaume Sax, saxophoniste professionnel à Montélimar'));
-  assert.ok(body.includes('https://filedn.eu/lCrcyhrkkvYjfBEUTex82pz/assets/img/IMG_7950.jpeg'));
+  assert.ok(body.includes('Professeur de Saxophone au Conservatoire Montélimar Agglomération'));
+  assert.match(body, /<figure\b/);
+  assert.match(body, /<figcaption\b/);
+  assert.ok(body.includes('src="/images/guillaume-sax-cocktail.jpg"'));
+  assert.ok(body.includes('width="3648" height="5472"'));
+  assert.ok(body.includes('class="relative m-0 aspect-[3/4] overflow-hidden shadow-2xl group"'));
+  assert.ok(body.includes('Une ambiance magique pour votre cocktail'));
   assert.ok(body.includes('mailto:contact@guillaumesax.fr'));
   assert.ok(body.includes('id="contact"'));
   assert.ok(body.includes('alt="Guillaume Sax'));
+  assert.ok(!body.includes('filedn.eu'));
   assert.ok(!body.includes('wixsite.com'));
 });
 
-test('Sitemap limité aux pages indexables avec les images visibles', () => {
+test('Sitemap limité aux pages indexables avec les images de la page et de la personne', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://guillaumesax.fr/']);
-  for (const image of [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)]) assert.ok(home.includes(new URL(image[1]).pathname));
+  const pageImages = new Set([...home.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]));
+  const person = graph.find(entity => entity['@id'] === personId);
+  const portrait = graph.find(entity => entity['@id'] === person.image['@id']);
+  pageImages.add(new URL(portrait.contentUrl).pathname);
+  const sitemapImages = [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]);
+  assert.equal(sitemapImages.length, 3);
+  assert.equal(new Set(sitemapImages).size, sitemapImages.length);
+  for (const image of sitemapImages) {
+    assert.ok(pageImages.has(new URL(image).pathname), image);
+  }
 });
 
 test('Exploration et pages client conservent leur politique', () => {
