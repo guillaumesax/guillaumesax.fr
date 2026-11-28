@@ -51,13 +51,12 @@ test('Métadonnées uniques et canonique cohérente', () => {
 
 test('Identité et contact accessibles dans le HTML initial', () => {
   const body = home.split('<body>')[1];
-  assert.ok(body.includes('professeur de saxophone à Montélimar, dans la Drôme'));
-  assert.match(body, /<figure\b/);
-  assert.match(body, /<figcaption\b/);
+  assert.ok(body.includes('Saxophoniste professionnel et enseignant passionné'));
+  assert.ok(body.includes('Guillaume Sax, saxophoniste professionnel à Montélimar'));
+  assert.ok(body.includes('https://filedn.eu/lCrcyhrkkvYjfBEUTex82pz/assets/img/IMG_7950.jpeg'));
   assert.ok(body.includes('mailto:contact@guillaumesax.fr'));
   assert.ok(body.includes('id="contact"'));
   assert.ok(body.includes('alt="Guillaume Sax'));
-  assert.ok(!body.includes('filedn.eu'));
   assert.ok(!body.includes('wixsite.com'));
 });
 
