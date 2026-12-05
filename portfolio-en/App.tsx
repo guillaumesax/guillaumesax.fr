@@ -36,7 +36,7 @@ import heroPortrait from "./assets/hero.jpeg";
 
 
 export default function App() {
-  const [totalPrice, setTotalPrice] = useState(1200);
+  const [totalPrice, setTotalPrice] = useState(1190);
   const [simulationDetails, setSimulationDetails] = useState<SimulationDetails | null>(null);
 
   // Smooth scroll helper

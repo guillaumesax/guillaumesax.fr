@@ -2,17 +2,17 @@ import type { Formule, TechnicalRequirement, Testimonial } from './types';
 
 export const FORMULES: Formule[] = [
   {
-    id: 'essentielle', name: 'Essential Package', price: '700', badge: 'Drinks reception',
+    id: 'essentielle', name: 'Essential Package', price: '790', badge: 'Drinks reception',
     description: 'An elegant live soundtrack for your drinks reception.',
     inclusions: ['90 minutes of live saxophone during your drinks reception', 'Jazz, pop, soul or lounge, tailored to your tastes', 'A planning conversation before your wedding', 'Travel expenses are additional and confirmed in your quote'],
   },
   {
-    id: 'signature', name: 'Signature Package', price: '1200', badge: 'Recommended', highlighted: true,
+    id: 'signature', name: 'Signature Package', price: '1190', badge: 'Recommended', highlighted: true,
     description: 'From a relaxed drinks reception to an uplifting evening party.',
     inclusions: ['2 hours of live saxophone during your drinks reception', 'Evening party performance alongside your DJ', 'A personalised musical selection', 'Coordination with your DJ and venue', 'Travel expenses are additional and confirmed in your quote'],
   },
   {
-    id: 'prestige', name: 'Prestige Package', price: '1500', badge: 'The full experience',
+    id: 'prestige', name: 'Prestige Package', price: '1490', badge: 'The full experience',
     description: 'Drinks reception, evening party and a special moment made yours.',
     inclusions: ['2 hours of live saxophone during your drinks reception', 'Evening party performance alongside your DJ', 'One key moment, such as your ceremony, entrance or first dance', 'Music planned around your wedding schedule', 'Coordination with your DJ, venue or wedding planner', 'Travel expenses are additional and confirmed in your quote'],
   },
