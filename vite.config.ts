@@ -12,6 +12,7 @@ export default defineConfig({
         main: "index.html",
         portfolioEn: "portfolio-en/index.html",
         musiques: "musiques/index.html",
+        musiquesEn: "musiques-en/index.html",
         technicalSheet: "technique/index.html",
         contratPrestation: "contrat-prestation/index.html",
       },

@@ -44,3 +44,13 @@ test('Préférences : souhaits et blacklist exclusifs, déplacement et retrait',
   assert.match(text,/2027-06-12/);
   assert.match(text,/Pas de reprise/);
 });
+
+test('English export keeps the same picks and uses English labels', async () => {
+  const { togglePick, selectionTextEn } = await import('../src/repertoire/preferences.ts');
+  const song = { id:'test',title:'Perfect',artist:'Ed Sheeran',style:'POP',energy:'CALME',isNew:false };
+  const text = selectionTextEn(togglePick({},song,'wish'),'Alex and Sam','2027-06-12','For our first dance');
+  assert.match(text,/REQUESTED SONGS\n• Perfect — Ed Sheeran/);
+  assert.match(text,/DO NOT PLAY \(BLACKLIST\)\nNo songs selected/);
+  assert.match(text,/First names: Alex and Sam/);
+  assert.match(text,/For our first dance/);
+});
