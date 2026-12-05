@@ -27,7 +27,6 @@ import {
 
 import { FORMULES, CE_QUI_EST_INCLUS, REQUIREMENTS, COMMENT_CA_SE_PASSE } from "./data";
 import type { SimulationDetails } from "./types";
-import AcousticPlayer from "./components/AcousticPlayer";
 import BudgetSimulator from "./components/BudgetSimulator";
 import TestimonialCarousel from "./components/TestimonialCarousel";
 import ContactForm from "./components/ContactForm";
@@ -308,8 +307,6 @@ export default function App() {
               </p>
             </div>
           </div>
-
-          <AcousticPlayer />
 
         </div>
       </section>
