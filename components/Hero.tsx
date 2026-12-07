@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
           Vibrez au son du saxophone
         </h1>
         <p className="text-white/90 text-[10px] md:text-sm tracking-[0.2em] md:tracking-[0.35em] font-light mb-14 uppercase max-w-xs md:max-w-none mx-auto">
-          Cocktails, cérémonies, soirées privées – Drôme, Ardèche, Provence
+          Vin d'honneur, cérémonie, soirée, entreprise – Drôme, Ardèche, Provence
         </p>
         <a
           href="#contact"

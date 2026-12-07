@@ -21,7 +21,7 @@ test('Un seul graphe et une seule identité permanente', () => {
   assert.ok(person.sameAs.includes('https://www.mariages.net/musique-mariage/guillaume-sax--e351893'));
   const service = graph.find(entity => entity['@type'] === 'Service');
   assert.deepEqual(service.areaServed.map(area => area.name), ['Drôme', 'Ardèche', 'Provence']);
-  assert.ok(home.includes('Cocktails, cérémonies, soirées privées – Drôme, Ardèche, Provence'));
+  assert.ok(home.replaceAll('&#x27;', "'").includes("Vin d'honneur, cérémonie, soirée, entreprise – Drôme, Ardèche, Provence"));
   assert.ok(!home.includes('partout en France'));
 });
 
