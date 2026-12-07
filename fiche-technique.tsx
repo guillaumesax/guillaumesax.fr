@@ -70,7 +70,7 @@ function App() {
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <header className="topbar">
         <div className="brand">Guillaume <em>Sax</em><span>LES DÉTAILS FONT L’HARMONIE</span></div>
-        <span className="eyebrow">FICHE TECHNIQUE · 2026</span>
+        <nav aria-label="Langue"><span className="eyebrow">FICHE TECHNIQUE · 2026</span><a href="/technique-en/" lang="en" hrefLang="en">EN</a></nav>
       </header>
 
       <main id="contenu">

@@ -14,6 +14,7 @@ export default defineConfig({
         musiques: "musiques/index.html",
         musiquesEn: "musiques-en/index.html",
         technicalSheet: "technique/index.html",
+        technicalSheetEn: "technique-en/index.html",
         contratPrestation: "contrat-prestation/index.html",
       },
     },

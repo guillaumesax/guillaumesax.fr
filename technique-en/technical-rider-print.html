@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guillaume Sax — Technical Rider 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    @page { size: A4; margin: 0; }
+    :root { --ink:#282620; --gold:#826433; --muted:#625d54; --line:#ded9cf; --paper:#faf8f5; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; width:210mm; height:297mm; background:var(--paper); color:var(--ink); }
+    body { font-family:Inter,Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .sheet { height:297mm; padding:16mm 17mm 12mm; border-top:3mm solid var(--gold); display:flex; flex-direction:column; }
+    .topline,.contact,.footer-top { display:flex; align-items:center; justify-content:space-between; gap:7mm; }
+    .brand { font:29pt/1 'Cormorant Garamond',Georgia,serif; white-space:nowrap; }
+    .brand em { color:var(--gold); font-weight:400; }
+    .eyebrow,.edition,.number { font:7pt/1.5 'JetBrains Mono',monospace; color:var(--gold); letter-spacing:1.2px; text-transform:uppercase; }
+    .edition { color:var(--muted); text-align:right; }
+    h1 { margin:8mm 0 2mm; font:500 39pt/.95 'Cormorant Garamond',Georgia,serif; letter-spacing:-.7px; }
+    h1 em { color:var(--gold); font-weight:400; }
+    .intro { margin:0; max-width:142mm; font-size:9pt; line-height:1.6; color:var(--muted); }
+    .contact { margin-top:7mm; padding:3.5mm 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:8.5pt; }
+    .contact strong { font-weight:500; }
+    .columns { display:grid; grid-template-columns:1fr 1fr; gap:10mm; margin-top:9mm; flex:1; }
+    section { margin-bottom:8mm; break-inside:avoid; }
+    .section-heading { display:flex; align-items:baseline; gap:3mm; border-bottom:1px solid var(--line); padding-bottom:2mm; margin-bottom:3mm; }
+    h2 { margin:0; font:500 19pt/1 'Cormorant Garamond',Georgia,serif; }
+    p,li { margin:0; font-size:8.4pt; line-height:1.53; }
+    p + p { margin-top:2mm; }
+    ul { margin:1.5mm 0 0; padding-left:4mm; }
+    li { padding-left:.5mm; margin-bottom:1.6mm; }
+    strong { font-weight:600; }
+    .callout { margin-top:3mm; padding:3.2mm 3.5mm; background:#eee8dc; border-left:1.5px solid var(--gold); }
+    .callout p { font-size:8pt; }
+    .diagram { margin:3mm 0 3mm; padding:2mm 3mm; border:1px solid #d7cbbb; background:#f3eee5; }
+    .diagram svg { display:block; width:100%; height:37mm; }
+    .small { font-size:7.8pt; color:var(--muted); }
+    .legal { border-top:1px solid var(--line); padding-top:4mm; margin-top:1mm; }
+    .legal p { font-size:7.4pt; line-height:1.5; color:var(--muted); }
+    .legal p + p { margin-top:2mm; }
+    .footer-top { margin-top:4mm; font:7pt 'JetBrains Mono',monospace; color:var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div class="topline"><div class="brand">Guillaume <em>Sax</em></div><div class="edition">TECHNICAL RIDER<br>2026</div></div>
+      <h1>Technical <em>rider.</em></h1>
+      <p class="intro">Venue requirements for the setup, sound and smooth running of Guillaume Sax's performance. Please share this document with the organiser, technical contact or stage manager.</p>
+      <div class="contact"><span><strong>contact@guillaumesax.fr</strong></span><span><strong>+33 6 59 44 88 34</strong></span></div>
+    </header>
+
+    <div class="columns">
+      <div>
+        <section>
+          <div class="section-heading"><span class="number">01 /</span><h2>Arrival & setup</h2></div>
+          <ul>
+            <li>Arrival <strong>up to one hour before</strong> the performance.</li>
+            <li>Allow around <strong>45 minutes for setup and soundcheck</strong>, ideally before guests arrive.</li>
+            <li>Please arrange for a designated contact to meet me and guide me from the parking area to the performance space.</li>
+          </ul>
+        </section>
+
+        <section>
+          <div class="section-heading"><span class="number">02 /</span><h2>Sound & power</h2></div>
+          <ul>
+            <li>An <strong>amplified stereo sound system</strong> is required. Speaker models should be agreed in advance.</li>
+            <li><strong>2 XLR cables</strong>, at least <strong>5 m</strong> long each.</li>
+            <li>A cable reel with at least <strong>4 earthed power sockets</strong>.</li>
+            <li>I do not handle heavy equipment such as speakers, amplifiers or structures.</li>
+          </ul>
+          <div class="callout"><p><strong>Optional:</strong> I can provide a sound system if needed, at an additional cost and subject to a quote.</p></div>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <div class="section-heading"><span class="number">03 /</span><h2>Position & environment</h2></div>
+          <p>My reference position is at the apex of an <strong>equilateral triangle</strong>, equidistant from the two speakers. I perform wirelessly and can move around during the performance.</p>
+          <div class="diagram" aria-label="Two speakers form the base of an equilateral triangle. Guillaume stands at the apex. A table and power connection sit behind the left speaker.">
+            <svg viewBox="0 0 310 140" role="img" aria-hidden="true">
+              <path d="M59 48 L251 48 L155 131 Z" fill="none" stroke="#ad9774" stroke-width="1.2" stroke-dasharray="5 5" />
+              <rect x="14" y="4" width="99" height="25" fill="#faf8f5" stroke="#ad9774" />
+              <text x="63" y="14" text-anchor="middle" font-family="Arial" font-size="8" fill="#282620">TABLE 50 × 50 CM</text>
+              <text x="63" y="23" text-anchor="middle" font-family="Arial" font-size="7" fill="#826433">POWER CONNECTION</text>
+              <circle cx="59" cy="48" r="7" fill="#faf8f5" stroke="#826433" />
+              <circle cx="251" cy="48" r="7" fill="#faf8f5" stroke="#826433" />
+              <text x="59" y="68" text-anchor="middle" font-family="Arial" font-size="8" fill="#282620">LEFT SPEAKER</text>
+              <text x="251" y="68" text-anchor="middle" font-family="Arial" font-size="8" fill="#282620">RIGHT SPEAKER</text>
+              <rect x="112" y="112" width="86" height="23" fill="#faf8f5" stroke="#826433" />
+              <text x="155" y="126" text-anchor="middle" font-family="Arial" font-size="8" fill="#282620">GUILLAUME SAX</text>
+            </svg>
+          </div>
+          <p>A stable table of at least <strong>50 × 50 cm</strong> and the power connection should be placed just behind the left speaker.</p>
+          <p>Outdoors, provide a marquee, covered terrace or other shelter. <strong>The saxophone and equipment must not be exposed to rain.</strong> Provide shade in direct sun.</p>
+        </section>
+
+        <section>
+          <div class="section-heading"><span class="number">04 /</span><h2>Access & hospitality</h2></div>
+          <ul>
+            <li>Parking close to the venue for unloading, plus a reserved, secure parking space.</li>
+            <li>A bottle of water available from arrival.</li>
+            <li>If the performance ends after <strong>10 pm</strong>, a complete hot meal.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer class="legal">
+      <p>The performance is covered by professional liability insurance. French business registration (SIRET): 819 503 434 00030.</p>
+      <p>Please ensure these requirements are met. If circumstances change or requirements cannot be met, adjustments or additional charges may be necessary, and the performance may not be feasible. I am happy to discuss any constraints in advance so we can find a suitable solution together.</p>
+      <div class="footer-top"><span>GUILLAUME SAX · 2026</span><span>guillaumesax.fr/technique-en</span></div>
+    </footer>
+  </main>
+</body>
+</html>
