@@ -25,7 +25,7 @@ import {
   ChevronRight
 } from "lucide-react";
 
-import { FORMULES, CE_QUI_EST_INCLUS, REQUIREMENTS, COMMENT_CA_SE_PASSE } from "./data";
+import { FORMULES, CE_QUI_EST_INCLUS, REQUIREMENTS } from "./data";
 import type { SimulationDetails } from "./types";
 import BudgetSimulator from "./components/BudgetSimulator";
 import TestimonialCarousel from "./components/TestimonialCarousel";
@@ -382,12 +382,6 @@ export default function App() {
               <p className="text-xs text-charcoal-700 leading-relaxed font-light font-sans">
                 We will agree on the sound setup for your venue and the spaces used during your day. Additional equipment can be quoted where required.
               </p>
-              <a
-                href="https://guillaumesax.fr/technique-en"
-                className="inline-flex items-center gap-2 text-xs font-medium text-gold-600 underline underline-offset-4 transition-colors hover:text-gold-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600"
-              >
-                View the technical requirements <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </a>
             </div>
             <div className="mt-6 pt-4 border-t border-charcoal-900/10 flex items-baseline justify-between">
               <span className="text-[9px] font-mono uppercase text-charcoal-800/40">Personalised quote</span>
@@ -446,6 +440,12 @@ export default function App() {
           <p className="text-sm text-charcoal-700/65 max-w-2xl mx-auto font-light">
             A few simple arrangements help everything run smoothly and ensure the best possible sound.
           </p>
+          <a
+            href="https://guillaumesax.fr/technique-en"
+            className="inline-flex items-center justify-center gap-2 border border-gold-400/50 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.15em] text-gold-600 transition-colors hover:bg-gold-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600"
+          >
+            View the technical requirements <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
@@ -467,39 +467,6 @@ export default function App() {
               </div>
             );
           })}
-        </div>
-      </section>
-
-      {/* 9. Booking process "Comment ça se passe ?" (3 steps) */}
-      <section id="booking-process" className="py-20 md:py-28 bg-[#F5EFEB] relative border-y border-charcoal-900/10">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-16">
-          <div className="space-y-3 text-center">
-            <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-gold-600 block">Planning Your Celebration</span>
-            <h2 className="text-3xl md:text-4xl font-serif text-[#1D1B19] font-light tracking-tight">How to book your wedding music</h2>
-            <p className="text-sm text-charcoal-700/65 max-w-2xl mx-auto font-light leading-relaxed">
-              We will plan your wedding music together, one step at a time.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 pt-4 md:grid-cols-3">
-            {COMMENT_CA_SE_PASSE.map((step, idx) => {
-              return (
-                <div key={idx} className="space-y-4 relative z-10 text-left bg-white/20 border border-[#1D1B19]/5 p-6 rounded-none">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-serif text-5xl font-light text-gold-500 opacity-80">
-                      {step.step}
-                    </span>
-                    <h4 className="font-serif text-lg text-charcoal-900 font-medium">
-                      {step.title}
-                    </h4>
-                  </div>
-                  <p className="text-xs text-charcoal-700 leading-relaxed max-w-sm font-light">
-                    {step.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </section>
 
