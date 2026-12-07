@@ -305,6 +305,12 @@ export default function App() {
               <p className="text-sm text-white/60 max-w-2xl font-light leading-relaxed">
                 From mellow jazz to uplifting house, discover the musical moods we can bring to your celebration.
               </p>
+              <a
+                href="https://guillaumesax.fr/musiques-en"
+                className="inline-flex items-center justify-center gap-2 border border-gold-400/50 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.15em] text-gold-300 transition-colors hover:bg-gold-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300"
+              >
+                Explore the repertoire <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
