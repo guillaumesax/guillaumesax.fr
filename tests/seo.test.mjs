@@ -19,6 +19,10 @@ test('Un seul graphe et une seule identité permanente', () => {
   assert.equal(person.name, 'Guillaume Sax');
   assert.equal(person.workLocation.address.addressLocality, 'Montélimar');
   assert.ok(person.sameAs.includes('https://www.mariages.net/musique-mariage/guillaume-sax--e351893'));
+  const service = graph.find(entity => entity['@type'] === 'Service');
+  assert.deepEqual(service.areaServed.map(area => area.name), ['Drôme', 'Ardèche', 'Provence']);
+  assert.ok(home.includes('Cocktails, cérémonies, soirées privées – Drôme, Ardèche, Provence'));
+  assert.ok(!home.includes('partout en France'));
 });
 
 test('Toutes les références locales du graphe sont résolues', () => {
@@ -91,7 +95,10 @@ test('Identité, contact et présentation d’origine dans le HTML initial', () 
 
 test('Sitemap limité aux pages indexables avec les images de la page et de la personne', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), ['https://guillaumesax.fr/']);
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), [
+    'https://guillaumesax.fr/',
+    'https://guillaumesax.fr/portfolio-en/',
+  ]);
   const pageImages = new Set([...home.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]));
   const person = graph.find(entity => entity['@id'] === personId);
   const portrait = graph.find(entity => entity['@id'] === person.image['@id']);
