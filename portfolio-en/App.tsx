@@ -382,6 +382,12 @@ export default function App() {
               <p className="text-xs text-charcoal-700 leading-relaxed font-light font-sans">
                 We will agree on the sound setup for your venue and the spaces used during your day. Additional equipment can be quoted where required.
               </p>
+              <a
+                href="https://guillaumesax.fr/technique-en"
+                className="inline-flex items-center gap-2 text-xs font-medium text-gold-600 underline underline-offset-4 transition-colors hover:text-gold-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600"
+              >
+                View the technical requirements <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
             <div className="mt-6 pt-4 border-t border-charcoal-900/10 flex items-baseline justify-between">
               <span className="text-[9px] font-mono uppercase text-charcoal-800/40">Personalised quote</span>
